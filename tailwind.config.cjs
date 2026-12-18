@@ -13,7 +13,7 @@ module.exports = {
       },
       fontFamily: {
         sans: ["Inter", ...defaultTheme.fontFamily.sans],
-        display: ['"Plus Jakarta Sans"', "Inter", ...defaultTheme.fontFamily.sans],
+        display: ["Inter", ...defaultTheme.fontFamily.sans],
       },
       maxWidth: { page: "72rem", prose: "40rem" },
     },

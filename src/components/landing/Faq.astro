@@ -30,7 +30,7 @@ const questions = [
 <section aria-labelledby="faq-heading" class="bg-white">
   <div class="page grid gap-12 py-20 lg:grid-cols-[0.8fr_1.2fr] lg:py-28">
     <div class="max-w-prose">
-      <h2 id="faq-heading" class="text-3xl font-semibold leading-tight sm:text-4xl">Questions parishes ask</h2>
+      <h2 id="faq-heading" class="text-3xl font-bold leading-tight sm:text-4xl">Questions parishes ask</h2>
       <p class="mt-5 text-xl leading-relaxed text-ink-soft">
         Something else on your mind? <a href="/contact" class="link">Send us a message</a> and a real person will reply within 24 hours.
       </p>
@@ -39,7 +39,7 @@ const questions = [
     <div class="flex flex-col gap-4">
       {questions.map((item) => (
         <details class="group rounded-2xl border border-ink/10 bg-white open:bg-vigil/50">
-          <summary class="flex min-h-[3.5rem] cursor-pointer list-none items-center justify-between gap-6 px-6 py-4 font-display text-xl font-semibold">
+          <summary class="flex min-h-[3.5rem] cursor-pointer list-none items-center justify-between gap-6 px-6 py-4 font-display text-xl font-bold">
             {item.q}
             <svg class="h-6 w-6 flex-none text-brand transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.2 7.2a1 1 0 0 1 1.4 0L10 10.6l3.4-3.4a1 1 0 1 1 1.4 1.4l-4.1 4.1a1 1 0 0 1-1.4 0L5.2 8.6a1 1 0 0 1 0-1.4Z" clip-rule="evenodd" /></svg>
           </summary>

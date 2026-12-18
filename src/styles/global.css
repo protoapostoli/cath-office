@@ -14,7 +14,7 @@
   }
 
   h1, h2, h3 {
-    @apply font-display tracking-[-0.012em] text-ink;
+    @apply font-display tracking-[-0.02em] text-ink;
     text-wrap: balance;
   }
 
@@ -47,7 +47,27 @@
   }
 
   .link {
-    @apply font-bold text-brand underline decoration-2 underline-offset-4 hover:text-brand-dark;
+    @apply rounded font-semibold text-brand no-underline transition-colors hover:text-brand-dark;
+  }
+
+  .link-arrow {
+    @apply link inline-flex items-center gap-1.5;
+  }
+
+  .link-arrow svg {
+    @apply h-5 w-5 flex-none transition-transform;
+  }
+
+  .link-arrow:hover svg {
+    @apply translate-x-0.5;
+  }
+
+  .btn-small {
+    @apply inline-flex min-h-[2.875rem] items-center justify-center gap-2 rounded-lg border border-ink/15 bg-white px-4 text-[1.0625rem] font-semibold text-ink transition-colors hover:border-brand hover:bg-vigil hover:text-brand;
+  }
+
+  .btn-small-primary {
+    @apply btn-small border-brand bg-brand text-white hover:bg-brand-dark hover:text-white;
   }
 
   .screen {
