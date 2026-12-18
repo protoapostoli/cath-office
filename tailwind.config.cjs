@@ -12,8 +12,8 @@ module.exports = {
         candle: { DEFAULT: "#B07A1E", soft: "#F6EBD3" },
       },
       fontFamily: {
-        sans: ['"Atkinson Hyperlegible"', ...defaultTheme.fontFamily.sans],
-        serif: ['"Source Serif 4"', "Georgia", ...defaultTheme.fontFamily.serif],
+        sans: ["Inter", ...defaultTheme.fontFamily.sans],
+        display: ['"Plus Jakarta Sans"', "Inter", ...defaultTheme.fontFamily.sans],
       },
       maxWidth: { page: "72rem", prose: "40rem" },
     },
