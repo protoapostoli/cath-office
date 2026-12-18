@@ -1,34 +1,69 @@
 ---
+import { APP_URL, sitePath, helpUrl, type Lang } from "../../i18n";
+
+export interface Props {
+  lang: Lang;
+  enPath: string;
+  esPath: string;
+}
+
+const { lang, enPath, esPath } = Astro.props;
+
+const copy = {
+  en: { home: "Catholic Office home", what: "What it does", pricing: "Pricing", help: "Help", contact: "Contact us", login: "Log in", menu: "Menu", language: "Language" },
+  es: { home: "Inicio de Catholic Office", what: "Qué hace", pricing: "Precios", help: "Ayuda", contact: "Contáctanos", login: "Iniciar sesión", menu: "Menú", language: "Idioma" },
+}[lang];
+
 const links = [
-  { href: "/#what-it-does", label: "What it does" },
-  { href: "/#pricing", label: "Pricing" },
-  { href: "https://help.catholicoffice.com", label: "Help" },
-  { href: "/contact", label: "Contact us" },
+  { href: `${sitePath(lang, "/")}#what-it-does`, label: copy.what },
+  { href: `${sitePath(lang, "/")}#pricing`, label: copy.pricing },
+  { href: helpUrl(lang), label: copy.help },
+  { href: sitePath(lang, "/contact"), label: copy.contact },
+];
+
+const languages = [
+  { code: "en", label: "English", short: "EN", href: enPath },
+  { code: "es", label: "Español", short: "ES", href: esPath },
 ];
 ---
 
 <header class="border-b border-ink/10 bg-white">
-  <div class="page flex items-center justify-between gap-6 py-4">
-    <a href="/" class="flex items-center gap-3 text-xl font-bold text-ink" aria-label="Catholic Office home">
+  <div class="page flex items-center justify-between gap-3 py-4 sm:gap-6">
+    <a href={sitePath(lang, "/")} class="flex items-center gap-3 whitespace-nowrap text-xl font-bold text-ink" aria-label={copy.home}>
       <img src="/logo_new.png" alt="" width="40" height="40" class="h-10 w-10" />
-      <span>Catholic Office</span>
+      <span class="hidden min-[400px]:inline">Catholic Office</span>
     </a>
 
-    <nav aria-label="Main" class="hidden items-center gap-8 lg:flex">
-      {links.map((link) => (
-        <a href={link.href} class="text-lg font-bold text-ink-soft hover:text-brand">{link.label}</a>
-      ))}
-      <a href="https://app.catholicoffice.com/login" class="btn-primary">Log in</a>
-    </nav>
-
-    <details class="relative lg:hidden">
-      <summary class="btn-quiet cursor-pointer list-none">Menu</summary>
-      <nav aria-label="Main" class="absolute right-0 z-20 mt-3 flex w-64 flex-col gap-1 rounded-2xl border border-ink/10 bg-white p-3 shadow-xl">
-        {links.map((link) => (
-          <a href={link.href} class="rounded-lg px-4 py-3 text-lg font-bold text-ink hover:bg-vigil">{link.label}</a>
+    <div class="flex items-center gap-3 sm:gap-4">
+      <nav aria-label={copy.language} class="flex rounded-lg border border-ink/15 p-1">
+        {languages.map((language) => (
+          <a
+            href={language.href}
+            hreflang={language.code}
+            lang={language.code}
+            aria-current={language.code === lang ? "true" : undefined}
+            class={`rounded-md px-3 py-1.5 text-base font-semibold transition-colors ${language.code === lang ? "bg-ink text-white" : "text-ink-soft hover:text-brand"}`}
+            aria-label={language.label}
+          ><span class="sm:hidden">{language.short}</span><span class="hidden sm:inline">{language.label}</span></a>
         ))}
-        <a href="https://app.catholicoffice.com/login" class="btn-primary mt-2">Log in</a>
       </nav>
-    </details>
+
+      <nav aria-label="Main" class="hidden items-center gap-8 lg:flex">
+        {links.map((link) => (
+          <a href={link.href} class="text-lg font-bold text-ink-soft hover:text-brand">{link.label}</a>
+        ))}
+        <a href={`${APP_URL}/login`} class="btn-primary">{copy.login}</a>
+      </nav>
+
+      <details class="relative lg:hidden">
+        <summary class="btn-quiet cursor-pointer list-none">{copy.menu}</summary>
+        <nav aria-label="Main" class="absolute right-0 z-20 mt-3 flex w-64 flex-col gap-1 rounded-2xl border border-ink/10 bg-white p-3 shadow-xl">
+          {links.map((link) => (
+            <a href={link.href} class="rounded-lg px-4 py-3 text-lg font-bold text-ink hover:bg-vigil">{link.label}</a>
+          ))}
+          <a href={`${APP_URL}/login`} class="btn-primary mt-2">{copy.login}</a>
+        </nav>
+      </details>
+    </div>
   </div>
 </header>

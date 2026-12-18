@@ -1,27 +1,69 @@
+---
+import { helpUrl, type Lang } from "../../i18n";
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const linkClass = "font-semibold text-candle-soft transition-colors hover:text-white";
+
+const copy = {
+  en: {
+    title: "Made for parishes, by people who know parish life",
+    about: "Catholic Office is built for the parish office and nothing else. It is made by a small team who know how a parish runs: the Sunday schedule, the sacristy, the phone that rings at five o'clock.",
+    improve: "We keep improving it with the parishes that use it. Every change is written up in plain words on our",
+    news: "What's new",
+    improveEnd: "page.",
+    person: "A real person answers",
+    personText: "Every message is read and answered by a person, within 24 hours.",
+    sold: "Your information is never sold",
+    soldText: "Your parish's information is never sold. Read our",
+    privacy: "privacy policy",
+    privacyEnd: ".",
+    help: "Help in English and Spanish",
+    helpText: "Step-by-step help guides in both languages.",
+  },
+  es: {
+    title: "Hecho para parroquias, por personas que conocen la vida parroquial",
+    about: "Catholic Office está hecho para la oficina parroquial y nada más. Lo hace un equipo pequeño que sabe cómo funciona una parroquia: el horario del domingo, la sacristía, el teléfono que suena a las cinco de la tarde.",
+    improve: "Lo seguimos mejorando con las parroquias que lo usan. Cada cambio se explica con palabras sencillas en nuestra página de",
+    news: "Novedades",
+    improveEnd: ".",
+    person: "Te responde una persona real",
+    personText: "Cada mensaje lo lee y lo responde una persona, en menos de 24 horas.",
+    sold: "Tu información nunca se vende",
+    soldText: "La información de tu parroquia nunca se vende. Lee nuestra",
+    privacy: "política de privacidad",
+    privacyEnd: " (en inglés).",
+    help: "Ayuda en inglés y en español",
+    helpText: "Guías de ayuda paso a paso en los dos idiomas.",
+  },
+}[lang];
+---
+
 <section aria-labelledby="who-we-are" class="bg-ink text-white">
   <div class="page grid gap-12 py-20 lg:grid-cols-[1.1fr_0.9fr] lg:py-28">
     <div class="max-w-prose">
-      <h2 id="who-we-are" class="text-3xl font-bold leading-tight text-white sm:text-4xl">Made for parishes, by people who know parish life</h2>
-      <p class="mt-6 text-xl leading-relaxed text-white/85">
-        Catholic Office is built for the parish office and nothing else. It is made by a small team who know how a parish runs: the Sunday schedule, the sacristy, the phone that rings at five o'clock.
-      </p>
+      <h2 id="who-we-are" class="text-3xl font-bold leading-tight text-white sm:text-4xl">{copy.title}</h2>
+      <p class="mt-6 text-xl leading-relaxed text-white/85">{copy.about}</p>
       <p class="mt-5 text-xl leading-relaxed text-white/85">
-        We keep improving it with the parishes that use it. Every change is written up in plain words on our <a href="https://help.catholicoffice.com/getting-started/updates/" class="font-semibold text-candle-soft transition-colors hover:text-white">What's new</a> page.
+        {copy.improve} <a href={helpUrl(lang, "getting-started/updates/")} class={linkClass}>{copy.news}</a>{copy.improveEnd === "." ? "." : ` ${copy.improveEnd}`}
       </p>
     </div>
 
     <ul class="flex flex-col gap-6 self-center">
       <li class="rounded-2xl border border-white/15 p-6">
-        <p class="font-display text-2xl font-bold">A real person answers</p>
-        <p class="mt-2 text-white/80">Every message is read and answered by a person, within 24 hours.</p>
+        <p class="font-display text-2xl font-bold">{copy.person}</p>
+        <p class="mt-2 text-white/80">{copy.personText}</p>
       </li>
       <li class="rounded-2xl border border-white/15 p-6">
-        <p class="font-display text-2xl font-bold">Your information is never sold</p>
-        <p class="mt-2 text-white/80">Your parish's information is never sold. Read our <a href="/privacy" class="font-semibold text-candle-soft transition-colors hover:text-white">privacy policy</a>.</p>
+        <p class="font-display text-2xl font-bold">{copy.sold}</p>
+        <p class="mt-2 text-white/80">{copy.soldText} <a href="/privacy" class={linkClass}>{copy.privacy}</a>{copy.privacyEnd}</p>
       </li>
       <li class="rounded-2xl border border-white/15 p-6">
-        <p class="font-display text-2xl font-bold">Help in English and Spanish</p>
-        <p class="mt-2 text-white/80">Step-by-step help guides in both languages.</p>
+        <p class="font-display text-2xl font-bold">{copy.help}</p>
+        <p class="mt-2 text-white/80">{copy.helpText}</p>
       </li>
     </ul>
   </div>

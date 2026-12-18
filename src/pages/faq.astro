@@ -2,9 +2,21 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Faq from "../components/landing/Faq.astro";
 import ClosingInvite from "../components/landing/ClosingInvite.astro";
+
+const lang = "en";
+const meta = {
+  en: {
+    title: "Questions parishes ask | Catholic Office",
+    description: "Answers about privacy, who can use Catholic Office, importing your calendar, Spanish and the free trial.",
+  },
+  es: {
+    title: "Preguntas que hacen las parroquias | Catholic Office",
+    description: "Respuestas sobre la privacidad, quién puede usar Catholic Office, cómo importar tu calendario, el español y la prueba gratis.",
+  },
+}[lang];
 ---
 
-<BaseLayout title="Questions parishes ask | Catholic Office" description="Answers about privacy, who can use Catholic Office, importing your calendar, Spanish and the free trial." path="/faq">
-  <Faq />
-  <ClosingInvite />
+<BaseLayout title={meta.title} description={meta.description} path="/faq" lang={lang}>
+  <Faq lang={lang} />
+  <ClosingInvite lang={lang} />
 </BaseLayout>

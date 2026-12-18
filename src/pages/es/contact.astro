@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Contact from "../../components/infopages/Contact.astro";
+
+const lang = "es";
+const meta = {
+  en: {
+    title: "Contact us | Catholic Office",
+    description: "Send us a message. A real person will reply within 24 hours.",
+  },
+  es: {
+    title: "Contáctanos | Catholic Office",
+    description: "Envíanos un mensaje. Una persona real te responderá en menos de 24 horas.",
+  },
+}[lang];
+---
+
+<BaseLayout title={meta.title} description={meta.description} path="/contact" lang={lang}>
+  <Contact lang={lang} />
+</BaseLayout>

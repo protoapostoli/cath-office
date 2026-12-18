@@ -1,11 +1,26 @@
+---
+import { APP_URL, helpUrl, type Lang } from "../../i18n";
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const copy = {
+  en: { title: "Already using Catholic Office?", login: "Log in", help: "Help guides", news: "What's new", support: "Contact support" },
+  es: { title: "¿Ya usas Catholic Office?", login: "Iniciar sesión", help: "Guías de ayuda", news: "Novedades", support: "Contactar a soporte" },
+}[lang];
+---
+
 <section aria-labelledby="current-users" class="border-y border-ink/10 bg-white">
   <div class="page flex flex-col gap-4 py-6 md:flex-row md:items-center md:justify-between">
-    <h2 id="current-users" class="font-sans text-lg font-bold text-ink">Already using Catholic Office?</h2>
+    <h2 id="current-users" class="font-sans text-lg font-bold text-ink">{copy.title}</h2>
     <ul class="flex flex-wrap gap-3">
-      <li><a href="https://app.catholicoffice.com/login" class="btn-small-primary">Log in</a></li>
-      <li><a href="https://help.catholicoffice.com" class="btn-small">Help guides</a></li>
-      <li><a href="https://help.catholicoffice.com/getting-started/updates/" class="btn-small">What's new</a></li>
-      <li><a href="https://app.catholicoffice.com/support" class="btn-small">Contact support</a></li>
+      <li><a href={`${APP_URL}/login`} class="btn-small-primary">{copy.login}</a></li>
+      <li><a href={helpUrl(lang)} class="btn-small">{copy.help}</a></li>
+      <li><a href={helpUrl(lang, "getting-started/updates/")} class="btn-small">{copy.news}</a></li>
+      <li><a href={`${APP_URL}/support`} class="btn-small">{copy.support}</a></li>
     </ul>
   </div>
 </section>

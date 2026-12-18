@@ -2,36 +2,51 @@
 import BaseHead from "../components/BaseHead.astro";
 import Navigation from "../components/global/Navigation.astro";
 import Footer from "../components/global/Footer.astro";
+import { sitePath, type Lang } from "../i18n";
 
 export interface Props {
   title: string;
   description: string;
   path?: string;
+  lang?: Lang;
+  translated?: boolean;
 }
 
-const { title, description, path = "/" } = Astro.props;
-const url = new URL(path, "https://catholicoffice.com").toString();
+const { title, description, path = "/", lang = "en", translated = true } = Astro.props;
+const site = "https://catholicoffice.com";
+const enPath = path;
+const esPath = translated ? sitePath("es", path) : path;
+const url = new URL(lang === "es" ? esPath : enPath, site).toString();
+const skip = lang === "es" ? "Ir al contenido principal" : "Skip to the main content";
 ---
 
-<html lang="en" class="scroll-smooth">
+<html lang={lang} class="scroll-smooth">
   <head>
     <BaseHead />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={url} />
+    {translated && (
+      <>
+        <link rel="alternate" hreflang="en" href={new URL(enPath, site).toString()} />
+        <link rel="alternate" hreflang="es" href={new URL(esPath, site).toString()} />
+        <link rel="alternate" hreflang="x-default" href={new URL(enPath, site).toString()} />
+      </>
+    )}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Catholic Office" />
+    <meta property="og:locale" content={lang === "es" ? "es_US" : "en_US"} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
     <meta property="og:image" content="https://catholicoffice.com/screens/dashboard.webp" />
   </head>
   <body>
-    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3">Skip to the main content</a>
-    <Navigation />
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3">{skip}</a>
+    <Navigation lang={lang} enPath={enPath} esPath={esPath} />
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    <Footer lang={lang} />
   </body>
 </html>

@@ -1,76 +1,129 @@
 ---
-const appUrl = (import.meta.env.PUBLIC_APP_URL ?? "https://app.catholicoffice.com").replace(/\/$/, "");
-const topics = [
-  { value: "trial", label: "Starting a free trial" },
-  { value: "pricing", label: "Pricing, or pricing for a diocese" },
-  { value: "question", label: "A question about Catholic Office" },
-  { value: "other", label: "Something else" },
-];
+import { APP_URL, type Lang } from "../../i18n";
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const appUrl = (import.meta.env.PUBLIC_APP_URL ?? APP_URL).replace(/\/$/, "");
 const field = "mt-2 block w-full rounded-xl border-2 border-ink/15 bg-white px-4 py-3 text-lg text-ink focus:border-brand focus:ring-brand";
+
+const copy = {
+  en: {
+    title: "Contact us",
+    intro: "Ask us anything about Catholic Office, or about pricing for your parish or diocese. A real person reads every message and will reply by email within 24 hours.",
+    already: "Already using Catholic Office? You can also",
+    support: "contact support from inside the app",
+    privacy: "We only use your details to reply to you. Your information is never sold.",
+    sent: "Thank you. A real person will reply within 24 hours.",
+    error: "Something went wrong. Please check your details and try again.",
+    name: "Your name",
+    parish: "Parish",
+    email: "Email",
+    phone: "Phone",
+    optional: "(optional)",
+    about: "What is this about?",
+    topics: [
+      { value: "trial", label: "Starting a free trial" },
+      { value: "pricing", label: "Pricing, or pricing for a diocese" },
+      { value: "question", label: "A question about Catholic Office" },
+      { value: "other", label: "Something else" },
+    ],
+    message: "Your message",
+    trap: "Leave this field empty",
+    send: "Send message",
+  },
+  es: {
+    title: "Contáctanos",
+    intro: "Pregúntanos lo que quieras sobre Catholic Office, o sobre los precios para tu parroquia o diócesis. Una persona real lee cada mensaje y te responderá por correo en menos de 24 horas.",
+    already: "¿Ya usas Catholic Office? También puedes",
+    support: "contactar a soporte desde la aplicación",
+    privacy: "Solo usamos tus datos para responderte. Tu información nunca se vende.",
+    sent: "Gracias. Una persona real te responderá en menos de 24 horas.",
+    error: "Algo salió mal. Revisa tus datos e inténtalo de nuevo.",
+    name: "Tu nombre",
+    parish: "Parroquia",
+    email: "Correo electrónico",
+    phone: "Teléfono",
+    optional: "(opcional)",
+    about: "¿Sobre qué es tu mensaje?",
+    topics: [
+      { value: "trial", label: "Empezar una prueba gratis" },
+      { value: "pricing", label: "Precios, o precios para una diócesis" },
+      { value: "question", label: "Una pregunta sobre Catholic Office" },
+      { value: "other", label: "Otra cosa" },
+    ],
+    message: "Tu mensaje",
+    trap: "Deja este campo vacío",
+    send: "Enviar mensaje",
+  },
+}[lang];
 ---
 
 <section class="bg-vigil">
   <div class="page grid gap-12 py-16 lg:grid-cols-[0.8fr_1.2fr] lg:py-24">
     <div class="max-w-prose">
-      <h1 class="text-4xl font-bold leading-tight sm:text-5xl">Contact us</h1>
+      <h1 class="text-4xl font-bold leading-tight sm:text-5xl">{copy.title}</h1>
       <p class="mt-5 text-xl leading-relaxed text-ink-soft">
-        Ask us anything about Catholic Office, or about pricing for your parish or diocese. A real person reads every message and will reply by email within 24 hours.
+        {copy.intro}
       </p>
       <p class="mt-5 text-ink-soft">
-        Already using Catholic Office? You can also <a class="link" href="https://app.catholicoffice.com/support">contact support from inside the app</a>.
+        {copy.already} <a class="link" href={`${APP_URL}/support`}>{copy.support}</a>.
       </p>
       <p class="mt-5 text-ink-soft">
-        We only use your details to reply to you. Your information is never sold.
+        {copy.privacy}
       </p>
     </div>
 
     <div class="rounded-3xl bg-white p-6 sm:p-10">
       <div id="contact-sent" hidden class="mb-8 rounded-2xl border-2 border-emerald-700/30 bg-emerald-50 p-6" role="status">
-        <p class="font-display text-2xl font-bold text-emerald-900">Thank you. A real person will reply within 24 hours.</p>
+        <p class="font-display text-2xl font-bold text-emerald-900">{copy.sent}</p>
       </div>
       <div id="contact-error" hidden class="mb-8 rounded-2xl border-2 border-red-700/30 bg-red-50 p-6" role="alert">
-        <p class="font-display text-2xl font-bold text-red-900">Something went wrong. Please check your details and try again.</p>
+        <p class="font-display text-2xl font-bold text-red-900">{copy.error}</p>
       </div>
 
       <form id="contact-form" method="post" action={`${appUrl}/contact`} class="flex flex-col gap-6">
         <div class="grid gap-6 sm:grid-cols-2">
           <label class="block font-bold">
-            Your name
+            {copy.name}
             <input class={field} type="text" name="name" required maxlength="120" autocomplete="name" />
           </label>
           <label class="block font-bold">
-            Parish <span class="font-normal text-ink-muted">(optional)</span>
+            {copy.parish} <span class="font-normal text-ink-muted">{copy.optional}</span>
             <input class={field} type="text" name="parish" maxlength="160" autocomplete="organization" />
           </label>
           <label class="block font-bold">
-            Email
+            {copy.email}
             <input class={field} type="email" name="email" required maxlength="190" autocomplete="email" />
           </label>
           <label class="block font-bold">
-            Phone <span class="font-normal text-ink-muted">(optional)</span>
+            {copy.phone} <span class="font-normal text-ink-muted">{copy.optional}</span>
             <input class={field} type="tel" name="phone" maxlength="40" autocomplete="tel" />
           </label>
         </div>
 
         <label class="block font-bold">
-          What is this about?
+          {copy.about}
           <select id="contact-topic" class={field} name="topic" required>
-            {topics.map((topic) => <option value={topic.value}>{topic.label}</option>)}
+            {copy.topics.map((topic) => <option value={topic.value}>{topic.label}</option>)}
           </select>
         </label>
 
         <label class="block font-bold">
-          Your message
+          {copy.message}
           <textarea class={field} name="message" required minlength="10" maxlength="5000" rows="6"></textarea>
         </label>
 
         <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
-          <label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+          <label>{copy.trap} <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
         </div>
         <input type="hidden" name="stamp" id="contact-stamp" value="" />
+        <input type="hidden" name="lang" value={lang} />
 
         <div>
-          <button type="submit" class="btn-primary w-full sm:w-auto">Send message</button>
+          <button type="submit" class="btn-primary w-full sm:w-auto">{copy.send}</button>
         </div>
       </form>
     </div>

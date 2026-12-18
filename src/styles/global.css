@@ -35,7 +35,7 @@
   }
 
   .btn {
-    @apply inline-flex min-h-[3.25rem] items-center justify-center rounded-xl px-6 text-lg font-bold transition-colors;
+    @apply inline-flex min-h-[3.25rem] items-center justify-center whitespace-nowrap rounded-xl px-6 text-lg font-bold transition-colors;
   }
 
   .btn-primary {

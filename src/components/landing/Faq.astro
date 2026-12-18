@@ -1,43 +1,92 @@
 ---
-const questions = [
-  {
-    q: "Is our parish's information private?",
-    a: "Your parish's information is never sold. Each person signs in with their own account, and you decide what each staff member and volunteer can see and do. Our <a class=\"link\" href=\"/privacy\">privacy policy</a> has the details.",
+import { sitePath, type Lang } from "../../i18n";
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const privacyLink = (label: string) => `<a class="link" href="/privacy">${label}</a>`;
+
+const copy = {
+  en: {
+    title: "Questions parishes ask",
+    before: "Something else on your mind?",
+    send: "Send us a message",
+    after: "and a real person will reply within 24 hours.",
+    questions: [
+      {
+        q: "Is our parish's information private?",
+        a: `Your parish's information is never sold. Each person signs in with their own account, and you decide what each staff member and volunteer can see and do. Our ${privacyLink("privacy policy")} has the details.`,
+      },
+      {
+        q: "Who can use it?",
+        a: "Your staff, and any volunteers you invite. On a paid plan there is no limit on how many; a free trial can invite up to five staff. Parishioners don't need an account to sign up for a class, answer an invitation or see your public calendar.",
+      },
+      {
+        q: "Do we need to install anything?",
+        a: "No. Catholic Office works in a web browser on a computer, tablet or phone.",
+      },
+      {
+        q: "Can you bring in our current calendar?",
+        a: "Yes. You can import events from ParishSoft, ACS, Google Calendar, Outlook or a spreadsheet during setup. If you'd rather not do it yourself, send us the file and we'll help.",
+      },
+      {
+        q: "Is it available in Spanish?",
+        a: "Our help guides are in English and Spanish. The Liturgy Planner and its run sheets come in English, Spanish, Vietnamese, Tagalog and Korean.",
+      },
+      {
+        q: "What happens after the 30-day trial?",
+        a: "Choose month to month or annual, and send us a message to start your subscription. If you need a little more time to decide, just ask.",
+      },
+    ],
   },
-  {
-    q: "Who can use it?",
-    a: "Your staff, and any volunteers you invite. On a paid plan there is no limit on how many; a free trial can invite up to five staff. Parishioners don't need an account to sign up for a class, answer an invitation or see your public calendar.",
+  es: {
+    title: "Preguntas que hacen las parroquias",
+    before: "¿Tienes otra pregunta?",
+    send: "Envíanos un mensaje",
+    after: "y una persona real te responderá en menos de 24 horas.",
+    questions: [
+      {
+        q: "¿La información de nuestra parroquia es privada?",
+        a: `La información de tu parroquia nunca se vende. Cada persona entra con su propia cuenta, y tú decides qué puede ver y hacer cada miembro del personal y cada voluntario. Nuestra ${privacyLink("política de privacidad")} (en inglés) tiene los detalles.`,
+      },
+      {
+        q: "¿Quién puede usarlo?",
+        a: "Tu personal y los voluntarios que invites. En un plan pagado no hay límite; durante la prueba gratis puedes invitar hasta a cinco personas del personal. Los feligreses no necesitan una cuenta para inscribirse en una clase, responder una invitación o ver tu calendario público.",
+      },
+      {
+        q: "¿Tenemos que instalar algo?",
+        a: "No. Catholic Office funciona en el navegador de una computadora, una tableta o un teléfono.",
+      },
+      {
+        q: "¿Pueden traer nuestro calendario actual?",
+        a: "Sí. Durante la configuración puedes importar eventos desde ParishSoft, ACS, Google Calendar, Outlook o una hoja de cálculo. Si prefieres no hacerlo tú, envíanos el archivo y te ayudamos.",
+      },
+      {
+        q: "¿Está disponible en español?",
+        a: "Nuestras guías de ayuda están en inglés y en español. El planificador litúrgico y sus guiones de la celebración vienen en inglés, español, vietnamita, tagalo y coreano.",
+      },
+      {
+        q: "¿Qué pasa al terminar la prueba de 30 días?",
+        a: "Elige mes a mes o anual, y envíanos un mensaje para empezar tu suscripción. Si necesitas un poco más de tiempo para decidir, solo pídelo.",
+      },
+    ],
   },
-  {
-    q: "Do we need to install anything?",
-    a: "No. Catholic Office works in a web browser on a computer, tablet or phone.",
-  },
-  {
-    q: "Can you bring in our current calendar?",
-    a: "Yes. You can import events from ParishSoft, ACS, Google Calendar, Outlook or a spreadsheet during setup. If you'd rather not do it yourself, send us the file and we'll help.",
-  },
-  {
-    q: "Is it available in Spanish?",
-    a: "Our help guides are in English and Spanish. The Liturgy Planner and its run sheets come in English, Spanish, Vietnamese, Tagalog and Korean.",
-  },
-  {
-    q: "What happens after the 30-day trial?",
-    a: "Choose month to month or annual, and send us a message to start your subscription. If you need a little more time to decide, just ask.",
-  },
-];
+}[lang];
 ---
 
 <section aria-labelledby="faq-heading" class="bg-white">
   <div class="page grid gap-12 py-20 lg:grid-cols-[0.8fr_1.2fr] lg:py-28">
     <div class="max-w-prose">
-      <h2 id="faq-heading" class="text-3xl font-bold leading-tight sm:text-4xl">Questions parishes ask</h2>
+      <h2 id="faq-heading" class="text-3xl font-bold leading-tight sm:text-4xl">{copy.title}</h2>
       <p class="mt-5 text-xl leading-relaxed text-ink-soft">
-        Something else on your mind? <a href="/contact" class="link">Send us a message</a> and a real person will reply within 24 hours.
+        {copy.before} <a href={sitePath(lang, "/contact")} class="link">{copy.send}</a> {copy.after}
       </p>
     </div>
 
     <div class="flex flex-col gap-4">
-      {questions.map((item) => (
+      {copy.questions.map((item) => (
         <details class="group rounded-2xl border border-ink/10 bg-white open:bg-vigil/50">
           <summary class="flex min-h-[3.5rem] cursor-pointer list-none items-center justify-between gap-6 px-6 py-4 font-display text-xl font-bold">
             {item.q}

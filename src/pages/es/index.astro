@@ -1,0 +1,36 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/landing/Hero.astro";
+import CurrentUsers from "../../components/landing/CurrentUsers.astro";
+import ParishWeek from "../../components/landing/ParishWeek.astro";
+import Features from "../../components/landing/Features.astro";
+import GettingStarted from "../../components/landing/GettingStarted.astro";
+import WhoWeAre from "../../components/landing/WhoWeAre.astro";
+import Pricing from "../../components/landing/Pricing.astro";
+import Faq from "../../components/landing/Faq.astro";
+import ClosingInvite from "../../components/landing/ClosingInvite.astro";
+
+const lang = "es";
+const meta = {
+  en: {
+    title: "Catholic Office: the parish office, in one place",
+    description: "Calendar and rooms, front desk, sacrament files, liturgy and volunteers for Catholic parishes. Try it free for 30 days.",
+  },
+  es: {
+    title: "Catholic Office: la oficina parroquial, en un solo lugar",
+    description: "Calendario y salones, recepción, expedientes de sacramentos, liturgia y voluntarios para parroquias católicas. Pruébalo gratis durante 30 días.",
+  },
+}[lang];
+---
+
+<BaseLayout title={meta.title} description={meta.description} path="/" lang={lang}>
+  <Hero lang={lang} />
+  <CurrentUsers lang={lang} />
+  <ParishWeek lang={lang} />
+  <Features lang={lang} />
+  <GettingStarted lang={lang} />
+  <WhoWeAre lang={lang} />
+  <Pricing lang={lang} />
+  <Faq lang={lang} />
+  <ClosingInvite lang={lang} />
+</BaseLayout>

@@ -1,24 +1,36 @@
 ---
+import { APP_URL, sitePath, helpUrl, type Lang } from "../../i18n";
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
 const year = new Date().getFullYear();
+
+const copy = {
+  en: { tagline: "The parish office, in one place. Made for Catholic parishes.", login: "Log in", trial: "Start a free trial", help: "Help guides", contact: "Contact us", terms: "Terms", privacy: "Privacy" },
+  es: { tagline: "La oficina parroquial, en un solo lugar. Hecho para parroquias católicas.", login: "Iniciar sesión", trial: "Empieza una prueba gratis", help: "Guías de ayuda", contact: "Contáctanos", terms: "Términos (en inglés)", privacy: "Privacidad (en inglés)" },
+}[lang];
 ---
 
 <footer class="border-t border-ink/10 bg-white">
   <div class="page flex flex-col gap-8 py-12 md:flex-row md:items-start md:justify-between">
     <div class="max-w-sm">
-      <a href="/" class="flex items-center gap-3 text-xl font-bold text-ink">
+      <a href={sitePath(lang, "/")} class="flex items-center gap-3 text-xl font-bold text-ink">
         <img src="/logo_new.png" alt="" width="36" height="36" class="h-9 w-9" />
         <span>Catholic Office</span>
       </a>
-      <p class="mt-3 text-ink-muted">The parish office, in one place. Made for Catholic parishes.</p>
+      <p class="mt-3 text-ink-muted">{copy.tagline}</p>
     </div>
 
     <nav aria-label="Footer" class="grid grid-cols-2 gap-x-12 gap-y-3 text-lg">
-      <a href="https://app.catholicoffice.com/login" class="font-bold text-ink hover:text-brand">Log in</a>
-      <a href="https://app.catholicoffice.com/trial" class="font-bold text-ink hover:text-brand">Start a free trial</a>
-      <a href="https://help.catholicoffice.com" class="font-bold text-ink hover:text-brand">Help guides</a>
-      <a href="/contact" class="font-bold text-ink hover:text-brand">Contact us</a>
-      <a href="/terms" class="text-ink-muted hover:text-brand">Terms</a>
-      <a href="/privacy" class="text-ink-muted hover:text-brand">Privacy</a>
+      <a href={`${APP_URL}/login`} class="font-bold text-ink hover:text-brand">{copy.login}</a>
+      <a href={`${APP_URL}/trial`} class="font-bold text-ink hover:text-brand">{copy.trial}</a>
+      <a href={helpUrl(lang)} class="font-bold text-ink hover:text-brand">{copy.help}</a>
+      <a href={sitePath(lang, "/contact")} class="font-bold text-ink hover:text-brand">{copy.contact}</a>
+      <a href="/terms" class="text-ink-muted hover:text-brand">{copy.terms}</a>
+      <a href="/privacy" class="text-ink-muted hover:text-brand">{copy.privacy}</a>
     </nav>
   </div>
   <div class="page pb-10 text-base text-ink-muted">© {year} Catholic Office</div>

@@ -1,29 +1,47 @@
+---
+import { APP_URL, type Lang } from "../../i18n";
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const copy = {
+  en: {
+    title: "Less time on the calendar. More time with your people.",
+    text: "Catholic Office keeps the whole parish office in one place: the calendar and rooms, the front desk, sacrament files, liturgy and Masses, and your volunteers.",
+    trial: "Start your free 30-day trial",
+    login: "Log in",
+    note: "No payment needed. Bring your calendar with you.",
+    alt: "The Catholic Office home screen for a parish, showing today's Masses, a funeral, a staff lunch and evening meetings.",
+  },
+  es: {
+    title: "Menos tiempo en el calendario. Más tiempo con tu gente.",
+    text: "Catholic Office reúne todo el trabajo de la oficina parroquial en un solo lugar: el calendario y los salones, la recepción, los expedientes de sacramentos, la liturgia y las Misas, y tus voluntarios.",
+    trial: "Empieza tu prueba gratis de 30 días",
+    login: "Iniciar sesión",
+    note: "No necesitas pagar nada. Trae tu calendario contigo.",
+    alt: "La pantalla de inicio de Catholic Office de una parroquia, con las Misas de hoy, un funeral, un almuerzo del personal y reuniones por la tarde.",
+  },
+}[lang];
+---
+
 <section class="overflow-hidden bg-gradient-to-b from-vigil to-white">
   <div class="page grid items-center gap-12 py-16 lg:grid-cols-[1fr_1.15fr] lg:py-24">
     <div class="max-w-prose">
-      <h1 class="text-4xl font-bold leading-tight sm:text-5xl sm:leading-[1.12]">
-        Less time on the calendar. More time with your people.
-      </h1>
-      <p class="mt-6 text-xl leading-relaxed text-ink-soft">
-        Catholic Office keeps the whole parish office in one place: the calendar and rooms, the front desk, sacrament files, liturgy and Masses, and your volunteers.
-      </p>
-      <div class="mt-9 flex flex-col gap-4 sm:flex-row">
-        <a href="https://app.catholicoffice.com/trial" class="btn-primary">Start your free 30-day trial</a>
-        <a href="https://app.catholicoffice.com/login" class="btn-quiet">Log in</a>
+      <h1 class="text-4xl font-bold leading-tight sm:text-5xl sm:leading-[1.12]">{copy.title}</h1>
+      <p class="mt-6 text-xl leading-relaxed text-ink-soft">{copy.text}</p>
+      <div class="mt-9 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
+        <a href={`${APP_URL}/trial`} class="btn-primary">{copy.trial}</a>
+        <a href={`${APP_URL}/login`} class="btn-quiet">{copy.login}</a>
       </div>
-      <p class="mt-5 text-lg text-ink-muted">No payment needed. Bring your calendar with you.</p>
+      <p class="mt-5 text-lg text-ink-muted">{copy.note}</p>
     </div>
 
     <figure class="relative">
       <div class="screen">
-        <img
-          src="/screens/dashboard.webp"
-          width="1600"
-          height="1000"
-          alt="The Catholic Office home screen for a parish, showing today's Masses, a funeral, a staff lunch and evening meetings."
-          class="block w-full"
-          fetchpriority="high"
-        />
+        <img src="/screens/dashboard.webp" width="1600" height="1000" alt={copy.alt} class="block w-full" fetchpriority="high" />
       </div>
       <img
         src="/screens/dashboard-phone.webp"
