@@ -3,11 +3,16 @@ import tailwind from "@astrojs/tailwind";
 import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
-   site: 'https://catholicoffice.com',
+  site: 'https://catholicoffice.com',
 
-   server: {
+  server: {
     host: '0.0.0.0'
   },
 
-  integrations: [tailwind(),  sitemap()]
+  redirects: {
+    '/login': 'https://app.catholicoffice.com/login',
+    '/signup': 'https://app.catholicoffice.com/trial',
+  },
+
+  integrations: [tailwind(), sitemap()]
 });

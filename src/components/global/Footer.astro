@@ -1,64 +1,25 @@
-<footer>
-  <div class="items-center px-8 mx-auto py-12 gh:py-24 md:px-12 lg:px-16 xl:px-36 2xl:max-w-7xl ">
-    <div class="grid grid-cols-2 gap-8 border-y py-12   xl:col-span-3">
-      <div class="md:grid md:grid-cols-2 md:gap-8">
-        <div>
-          <a href="/" class="lg:pr-8 text-black inline-flex items-center gap-3">
-            <img alt="logo" class="h-20" src="/logo_new.png" />
-          </a>
-          <span class="font-bold font-display block">Catholic Office</span>
-        </div>
-        <div class="mt-12 md:mt-0">
-          <h3 class="text-base text-black font-medium tracking-tight">Navigation</h3>
-          <ul role="list" class="mt-4 space-y-1">
-            <li>
-              <a href="/" class="text-xs text-gray-400 hover:text-black">
-                Home
-              </a>
-            </li>
-            <li>
-              <a href="/faq" class="text-xs text-gray-400 hover:text-black">
-                FAQs
-              </a>
-            </li>
-            <li>
-              <a href="https://app.catholicoffice.com/dashboard" class="text-xs text-gray-400 hover:text-black">
-                Login
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-      <div class="md:grid md:grid-cols-2 md:gap-8">
-        <div>
-          <h3 class="text-base text-black font-medium tracking-tight">Resources</h3>
-          <ul role="list" class="mt-4 space-y-1">
-            <li>
-              <a href="https://help.catholicoffice.com" class="text-xs text-gray-400 hover:text-black">
-                Help Docs
-              </a>
-            </li>
-            <li class="text-xs text-gray-400 hover:text-black">
-              Contact Us
-            </li>
-          </ul>
-        </div>
-        <div class="mt-12 md:mt-0">
-          <h3 class="text-base text-black font-medium tracking-tight">Terms Privacy</h3>
-          <ul role="list" class="mt-4 space-y-1">
-            <li>
-              <a href="/terms" class="text-xs text-gray-400 hover:text-black">
-                Terms
-              </a>
-            </li>
-            <li>
-              <a href="/privacy" class="text-xs text-gray-400 hover:text-black">
-                Privacy
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-ink/10 bg-white">
+  <div class="page flex flex-col gap-8 py-12 md:flex-row md:items-start md:justify-between">
+    <div class="max-w-sm">
+      <a href="/" class="flex items-center gap-3 text-xl font-bold text-ink">
+        <img src="/logo_new.png" alt="" width="36" height="36" class="h-9 w-9" />
+        <span>Catholic Office</span>
+      </a>
+      <p class="mt-3 text-ink-muted">The parish office, in one place. Made for Catholic parishes.</p>
     </div>
+
+    <nav aria-label="Footer" class="grid grid-cols-2 gap-x-12 gap-y-3 text-lg">
+      <a href="https://app.catholicoffice.com/login" class="font-bold text-ink hover:text-brand">Log in</a>
+      <a href="https://app.catholicoffice.com/trial" class="font-bold text-ink hover:text-brand">Start a free trial</a>
+      <a href="https://help.catholicoffice.com" class="font-bold text-ink hover:text-brand">Help guides</a>
+      <a href="/contact" class="font-bold text-ink hover:text-brand">Contact us</a>
+      <a href="/terms" class="text-ink-muted hover:text-brand">Terms</a>
+      <a href="/privacy" class="text-ink-muted hover:text-brand">Privacy</a>
+    </nav>
   </div>
+  <div class="page pb-10 text-base text-ink-muted">© {year} Catholic Office</div>
 </footer>

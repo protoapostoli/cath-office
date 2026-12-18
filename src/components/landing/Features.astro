@@ -1,0 +1,97 @@
+---
+const shown = [
+  {
+    id: "calendar",
+    title: "Calendar and rooms",
+    text: "Staff and the volunteers you trust book events and rooms themselves. Requests go to the right person for approval, and conflicts are caught before anyone shows up to a full hall.",
+    points: ["Approvals by ministry", "Parish closures and holy days", "A Year Planner for the whole year"],
+    image: "/screens/calendar.webp",
+    alt: "A month of the parish calendar with daily Masses, Sunday Masses, religious education, choir rehearsal and meetings.",
+  },
+  {
+    id: "rooms",
+    title: "Every room at a glance",
+    text: "See each room across the day, find one that is free, and print a room report for the custodian.",
+    points: ["Find a free room", "Day and week views", "Keys signed in and out"],
+    image: "/screens/rooms.webp",
+    alt: "A day timeline of the parish's rooms, from the church and chapel to the parish hall and classrooms.",
+  },
+  {
+    id: "front-desk",
+    title: "The front desk",
+    text: "Phone calls, visitors, drop-offs and sick calls go into one shared log, so the next person on shift knows what happened and what still needs doing.",
+    points: ["Reception log", "Urgent sick calls", "Homebound requests"],
+    image: "/screens/front-desk.webp",
+    alt: "The reception log with notes from today's phone calls and visitors.",
+  },
+  {
+    id: "sacraments",
+    title: "Sacraments and files",
+    text: "Baptism, marriage, funeral and quinceañera files keep dates, families, documents and checklists together. Certificates can be requested online.",
+    points: ["Preparation checklists", "Certificate requests", "Hall and room rentals"],
+    image: "/screens/sacraments.webp",
+    alt: "Baptism files listing upcoming baptisms with dates, parents and days remaining.",
+  },
+  {
+    id: "liturgy",
+    title: "Liturgy and Mass",
+    text: "Assign priests and deacons to every Mass, plan each liturgy with its readings, music and ministers, and take Mass intentions.",
+    points: ["Presider schedule", "Liturgy Planner and run sheets", "Mass intentions"],
+    image: "/screens/liturgy.webp",
+    alt: "The Liturgy Planner showing this week's Masses with their presiders.",
+  },
+];
+
+const listed = [
+  {
+    title: "Volunteers and sign-ups",
+    text: "Schedule lectors, servers and ministers of Holy Communion, take sign-ups for classes and events, and keep Safe Environment (VIRTUS) training up to date.",
+  },
+  {
+    title: "Invitations and parish life",
+    text: "Send invitations and count RSVPs without ad-filled websites, and put your parish calendar on your own website.",
+  },
+];
+---
+
+<section id="what-it-does" aria-labelledby="what-it-does-heading" class="bg-vigil">
+  <div class="page py-20 lg:py-28">
+    <div class="max-w-prose">
+      <h2 id="what-it-does-heading" class="text-3xl font-semibold leading-tight sm:text-4xl">What Catholic Office does</h2>
+      <p class="mt-5 text-xl leading-relaxed text-ink-soft">
+        One place for the work of the parish office. These are real screens from the app, shown with a made-up parish.
+      </p>
+    </div>
+
+    <div class="mt-16 flex flex-col gap-20 lg:gap-28">
+      {shown.map((feature, index) => (
+        <article id={feature.id} class="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+          <div class={index % 2 === 1 ? "lg:order-2" : ""}>
+            <h3 class="text-3xl font-semibold">{feature.title}</h3>
+            <p class="mt-4 text-ink-soft">{feature.text}</p>
+            <ul class="mt-6 flex flex-col gap-3">
+              {feature.points.map((point) => (
+                <li class="flex items-start gap-3">
+                  <svg class="mt-1.5 h-5 w-5 flex-none text-candle" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z" clip-rule="evenodd" /></svg>
+                  <span class="font-bold">{point}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="screen">
+            <img src={feature.image} alt={feature.alt} width="1600" height="1000" loading="lazy" class="block w-full" />
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-20 grid gap-10 border-t border-ink/10 pt-14 md:grid-cols-2 lg:mt-28">
+      {listed.map((feature) => (
+        <div>
+          <h3 class="text-3xl font-semibold">{feature.title}</h3>
+          <p class="mt-4 text-ink-soft">{feature.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,51 @@
+---
+const moments = [
+  {
+    time: "Monday, 8:12 AM",
+    need: "Two groups want the parish hall on Saturday night.",
+    care: "Catholic Office catches the double booking when the second request comes in, not on Saturday night.",
+  },
+  {
+    time: "Tuesday, 10:40 AM",
+    need: "A young family calls about baptizing their daughter.",
+    care: "Her baptism file holds the date, the parents, the godparents and the checklist, so whoever answers the phone next can pick it up.",
+  },
+  {
+    time: "Wednesday, 4:55 PM",
+    need: "The hospital calls. A parishioner is asking for a priest.",
+    care: "The sick call is logged and your priests are told right away.",
+  },
+  {
+    time: "Thursday, 2:30 PM",
+    need: "Father will be away next month. Who has the 8:00 Mass?",
+    care: "The presider schedule shows every Mass of the month and which ones still need a celebrant.",
+  },
+  {
+    time: "Friday, 11:15 AM",
+    need: "Holy Week is three weeks away and the lector list is still on paper.",
+    care: "Volunteers see their Mass schedule, get a reminder by email, and can ask for a substitute when they can't come.",
+  },
+];
+---
+
+<section aria-labelledby="parish-week" class="bg-white">
+  <div class="page grid gap-12 py-20 lg:grid-cols-[0.8fr_1.2fr] lg:py-28">
+    <div class="max-w-prose lg:sticky lg:top-10 lg:self-start">
+      <h2 id="parish-week" class="text-3xl font-semibold leading-tight sm:text-4xl">Every parish office knows this week.</h2>
+      <p class="mt-5 text-xl leading-relaxed text-ink-soft">
+        The work of the front desk is ministry: a welcome on the phone, a room ready for the meeting, a priest at the bedside. Catholic Office carries the details so your people can be met with patience.
+      </p>
+    </div>
+
+    <ol class="border-l-4 border-candle/40">
+      {moments.map((moment) => (
+        <li class="relative pb-10 pl-8 last:pb-0">
+          <span class="absolute -left-[0.6rem] top-2 h-4 w-4 rounded-full border-4 border-white bg-candle" aria-hidden="true"></span>
+          <p class="text-base font-bold text-candle">{moment.time}</p>
+          <p class="mt-1 font-serif text-2xl leading-snug text-ink">{moment.need}</p>
+          <p class="mt-3 text-ink-soft">{moment.care}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

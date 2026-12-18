@@ -1,0 +1,51 @@
+---
+const questions = [
+  {
+    q: "Is our parish's information private?",
+    a: "Your parish's information is never sold. Each person signs in with their own account, and you decide what each staff member and volunteer can see and do. Our <a class=\"link\" href=\"/privacy\">privacy policy</a> has the details.",
+  },
+  {
+    q: "Who can use it?",
+    a: "Your staff, and any volunteers you invite, with no limit on how many. Parishioners don't need an account to sign up for a class, answer an invitation or see your public calendar.",
+  },
+  {
+    q: "Do we need to install anything?",
+    a: "No. Catholic Office works in a web browser on a computer, tablet or phone.",
+  },
+  {
+    q: "Can you bring in our current calendar?",
+    a: "Yes. You can import events from ParishSoft, ACS, Google Calendar, Outlook or a spreadsheet during setup. If you'd rather not do it yourself, send us the file and we'll help.",
+  },
+  {
+    q: "Is it available in Spanish?",
+    a: "Our help guides are in English and Spanish. The Liturgy Planner and its run sheets come in English, Spanish, Vietnamese, Tagalog and Korean.",
+  },
+  {
+    q: "What happens after the 30-day trial?",
+    a: "Choose month to month or annual, and send us a message to start your subscription. If you need a little more time to decide, just ask.",
+  },
+];
+---
+
+<section aria-labelledby="faq-heading" class="bg-white">
+  <div class="page grid gap-12 py-20 lg:grid-cols-[0.8fr_1.2fr] lg:py-28">
+    <div class="max-w-prose">
+      <h2 id="faq-heading" class="text-3xl font-semibold leading-tight sm:text-4xl">Questions parishes ask</h2>
+      <p class="mt-5 text-xl leading-relaxed text-ink-soft">
+        Something else on your mind? <a href="/contact" class="link">Send us a message</a> and a real person will reply within 24 hours.
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-4">
+      {questions.map((item) => (
+        <details class="group rounded-2xl border border-ink/10 bg-white open:bg-vigil/50">
+          <summary class="flex min-h-[3.5rem] cursor-pointer list-none items-center justify-between gap-6 px-6 py-4 font-serif text-xl font-semibold">
+            {item.q}
+            <svg class="h-6 w-6 flex-none text-brand transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.2 7.2a1 1 0 0 1 1.4 0L10 10.6l3.4-3.4a1 1 0 1 1 1.4 1.4l-4.1 4.1a1 1 0 0 1-1.4 0L5.2 8.6a1 1 0 0 1 0-1.4Z" clip-rule="evenodd" /></svg>
+          </summary>
+          <p class="px-6 pb-6 text-ink-soft" set:html={item.a} />
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
