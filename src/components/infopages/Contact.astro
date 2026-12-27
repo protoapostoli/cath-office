@@ -33,6 +33,9 @@ const copy = {
     message: "Your message",
     trap: "Leave this field empty",
     send: "Send message",
+    sending: "Sending…",
+    blocked: "Your message has not been sent yet. Please check your internet connection, turn off any ad blocker for this page, and press Send again.",
+    noScript: "Please turn on JavaScript in your browser to send this form.",
   },
   es: {
     title: "Contáctanos",
@@ -57,6 +60,9 @@ const copy = {
     message: "Tu mensaje",
     trap: "Deja este campo vacío",
     send: "Enviar mensaje",
+    sending: "Enviando…",
+    blocked: "Tu mensaje todavía no se ha enviado. Revisa tu conexión a internet, desactiva el bloqueador de anuncios en esta página y vuelve a pulsar Enviar.",
+    noScript: "Activa JavaScript en tu navegador para enviar este formulario.",
   },
 }[lang];
 ---
@@ -122,15 +128,21 @@ const copy = {
         <input type="hidden" name="stamp" id="contact-stamp" value="" />
         <input type="hidden" name="lang" value={lang} />
 
+        <noscript><p class="font-bold text-red-900">{copy.noScript}</p></noscript>
+
+        <div id="contact-blocked" hidden class="rounded-2xl border-2 border-red-700/30 bg-red-50 p-6" role="alert">
+          <p class="font-bold text-red-900">{copy.blocked}</p>
+        </div>
+
         <div>
-          <button type="submit" class="btn-primary w-full sm:w-auto">{copy.send}</button>
+          <button id="contact-send" type="submit" class="btn-primary w-full sm:w-auto">{copy.send}</button>
         </div>
       </form>
     </div>
   </div>
 </section>
 
-<script define:vars={{ appUrl }}>
+<script define:vars={{ appUrl, sendLabel: copy.send, sendingLabel: copy.sending }}>
   const params = new URLSearchParams(window.location.search);
   if (params.get("sent") === "1") {
     document.getElementById("contact-sent").hidden = false;
@@ -143,12 +155,106 @@ const copy = {
   if (topic && [...select.options].some((option) => option.value === topic)) {
     select.value = topic;
   }
-  fetch(`${appUrl}/contact/stamp`, { credentials: "omit" })
-    .then((response) => (response.ok ? response.json() : null))
-    .then((data) => {
-      if (data && data.stamp) {
-        document.getElementById("contact-stamp").value = data.stamp;
-      }
-    })
-    .catch(() => {});
+  const form = document.getElementById("contact-form");
+  const stampInput = document.getElementById("contact-stamp");
+  const button = document.getElementById("contact-send");
+  const blocked = document.getElementById("contact-blocked");
+
+  // Keep what was typed, so a refused message does not have to be written again.
+  const draftKey = "contact-draft";
+  const draftFields = ["name", "parish", "email", "phone", "topic", "message"];
+  try {
+    if (params.get("sent") === "1") {
+      sessionStorage.removeItem(draftKey);
+    }
+    if (params.get("error") === "1") {
+      const draft = JSON.parse(sessionStorage.getItem(draftKey) || "{}");
+      draftFields.forEach((name) => {
+        if (draft[name]) {
+          form.elements[name].value = draft[name];
+        }
+      });
+    }
+  } catch (error) {}
+
+  // The app only accepts a message that carries a stamp at least a few seconds old.
+  // Bots that post straight to the app never ask for one.
+  const minAge = 5000;
+  const maxAge = 12 * 60 * 60 * 1000;
+  let stampedAt = 0;
+  let loading = null;
+  let sending = false;
+
+  function loadStamp() {
+    if (!loading) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
+      loading = fetch(`${appUrl}/contact/stamp`, { credentials: "omit", signal: controller.signal })
+        .then((response) => (response.ok ? response.json() : null))
+        .then((data) => {
+          if (data && data.stamp) {
+            stampInput.value = data.stamp;
+            stampedAt = Date.now();
+          }
+        })
+        .catch(() => {})
+        .finally(() => {
+          clearTimeout(timer);
+          loading = null;
+        });
+    }
+    return loading;
+  }
+
+  const hasFreshStamp = () => stampInput.value !== "" && Date.now() - stampedAt < maxAge;
+
+  function ready() {
+    sending = false;
+    button.disabled = false;
+    button.textContent = sendLabel;
+  }
+
+  form.addEventListener("submit", async (event) => {
+    try {
+      sessionStorage.setItem(draftKey, JSON.stringify(Object.fromEntries(draftFields.map((name) => [name, form.elements[name].value]))));
+    } catch (error) {}
+
+    if (!sending && hasFreshStamp() && Date.now() - stampedAt >= minAge) {
+      return;
+    }
+
+    event.preventDefault();
+    if (sending) {
+      return;
+    }
+    sending = true;
+    button.disabled = true;
+    button.textContent = sendingLabel;
+    blocked.hidden = true;
+
+    if (!hasFreshStamp()) {
+      stampInput.value = "";
+      await loadStamp();
+    }
+    if (!hasFreshStamp()) {
+      await loadStamp();
+    }
+    if (!hasFreshStamp()) {
+      blocked.hidden = false;
+      ready();
+      return;
+    }
+
+    await new Promise((resolve) => setTimeout(resolve, Math.max(0, minAge - (Date.now() - stampedAt))));
+    form.submit();
+  });
+
+  // Coming back with the Back button can restore the page with the button still switched off.
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) {
+      ready();
+    }
+  });
+
+  loadStamp();
 </script>
